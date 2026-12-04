@@ -4,7 +4,7 @@
 
   <!-- Homepage -->
   <url>
-    <loc>https://rivo.app/</loc>
+    <loc>https://www.rivoonline.in/</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
@@ -12,7 +12,7 @@
 
   <!-- About / Services anchor -->
   <url>
-    <loc>https://rivo.app/#about</loc>
+    <loc>https://www.rivoonline.in/#about</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -20,7 +20,7 @@
 
   <!-- FAQ anchor -->
   <url>
-    <loc>https://rivo.app/#faq</loc>
+    <loc>https://www.rivoonline.in/#faq</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -28,7 +28,7 @@
 
   <!-- Footer anchor -->
   <url>
-    <loc>https://rivo.app/#footer</loc>
+    <loc>https://www.rivoonline.in/#footer</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
