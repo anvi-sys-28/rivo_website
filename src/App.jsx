@@ -4,8 +4,8 @@ import { LanguageProvider, useLanguage } from "@/lib/i18n";
 import RivoHero from "@/components/RivoHero";
 import RivoMetrics from "@/components/RivoMetrics";
 import RivoPendulumCard from "@/components/RivoPendulumCard";
-import EditorialColumnShowcase from "@/components/EditorialColumnShowcase";
 import RivoStickyNav from "@/components/RivoStickyNav";
+import RivoCategoryScroll from "@/components/RivoCategoryScroll";
 import RivoFaq from "@/components/RivoFaq";
 import RivoFooter from "@/components/RivoFooter";
 
@@ -90,19 +90,7 @@ function About() {
         <span className="bronze-streak" id="bronzeStreak"></span>
       </div>
 
-      <div className="about-features-wrap">
-        <EditorialColumnShowcase
-          brandName="RIVO"
-          taglineTop="One Platform"
-          taglineBottom="Everything Delivered"
-          headlineTop="FOOD, GROCERIES"
-          headlineBottom="& LOGISTICS"
-          ctaLabel="EXPLORE SERVICES"
-          scrollHintLabel="Next service"
-          autoCycle={true}
-          cycleDuration={3500}
-        />
-      </div>
+      <RivoCategoryScroll />
     </section>
   );
 }
