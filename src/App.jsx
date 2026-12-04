@@ -1,12 +1,11 @@
 import { Fragment, useEffect } from "react";
 import { initEffects } from "./effects.js";
 import { LanguageProvider, useLanguage } from "@/lib/i18n";
-import { AppModalProvider } from "@/components/RivoAppModal";
 import RivoHero from "@/components/RivoHero";
 import RivoMetrics from "@/components/RivoMetrics";
 import RivoPendulumCard from "@/components/RivoPendulumCard";
-// import EditorialColumnShowcase from "@/components/EditorialColumnShowcase";
-import RivoCatalogShowcase from "@/components/RivoCatalogShowcase";
+import EditorialColumnShowcase from "@/components/EditorialColumnShowcase";
+import RivoStickyNav from "@/components/RivoStickyNav";
 import RivoFaq from "@/components/RivoFaq";
 import RivoFooter from "@/components/RivoFooter";
 
@@ -91,7 +90,7 @@ function About() {
         <span className="bronze-streak" id="bronzeStreak"></span>
       </div>
 
-      {/* <div className="about-features-wrap">
+      <div className="about-features-wrap">
         <EditorialColumnShowcase
           brandName="RIVO"
           taglineTop="One Platform"
@@ -103,9 +102,7 @@ function About() {
           autoCycle={true}
           cycleDuration={3500}
         />
-      </div> */}
-
-      <RivoCatalogShowcase />
+      </div>
     </section>
   );
 }
@@ -120,6 +117,7 @@ function AppContent() {
 
   return (
     <div className="page">
+      <RivoStickyNav />
       <RivoHero />
       <RivoMetrics />
       <About />
@@ -132,9 +130,7 @@ function AppContent() {
 export default function App() {
   return (
     <LanguageProvider>
-      <AppModalProvider>
-        <AppContent />
-      </AppModalProvider>
+      <AppContent />
     </LanguageProvider>
   );
 }

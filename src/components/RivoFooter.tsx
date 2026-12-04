@@ -8,7 +8,21 @@ const RIVO_OFFICES: FooterOffice[] = [
   { city: 'Singapore', timeZone: 'Asia/Singapore' },
 ]
 
+const INSTAGRAM_URL =
+  'https://www.instagram.com/_rivo_official1?utm_source=ig_web_button_share_sheet&bqrl=ZDNlZDc0MzIxNw=='
+
 const RIVO_SOCIALS: FooterSocial[] = [
+  {
+    label: 'RIVO on Instagram',
+    href: INSTAGRAM_URL,
+    icon: (
+      <svg viewBox='0 0 24 24' fill='none' stroke='currentColor' strokeWidth='1.8' strokeLinecap='round' strokeLinejoin='round' aria-hidden='true'>
+        <rect x='3' y='3' width='18' height='18' rx='5' />
+        <circle cx='12' cy='12' r='4' />
+        <path d='M17 7v.01' />
+      </svg>
+    ),
+  },
   {
     label: 'RIVO on LinkedIn',
     href: 'https://linkedin.com',
@@ -25,17 +39,6 @@ const RIVO_SOCIALS: FooterSocial[] = [
     icon: (
       <svg viewBox='0 0 24 24' fill='none' stroke='currentColor' strokeWidth='1.8' strokeLinecap='round' aria-hidden='true'>
         <path d='M4 4l16 16M20 4L4 20' />
-      </svg>
-    ),
-  },
-  {
-    label: 'RIVO on Instagram',
-    href: 'https://instagram.com',
-    icon: (
-      <svg viewBox='0 0 24 24' fill='none' stroke='currentColor' strokeWidth='1.8' strokeLinecap='round' strokeLinejoin='round' aria-hidden='true'>
-        <rect x='3' y='3' width='18' height='18' rx='5' />
-        <circle cx='12' cy='12' r='4' />
-        <path d='M17 7v.01' />
       </svg>
     ),
   },
@@ -60,8 +63,8 @@ export default function RivoFooter() {
       wordmark='RIVO'
       brand={{
         name: 'RIVO',
-        logoSrc: '/al.png',
-        logoFallbackSrc: '/CC.png',
+        logoSrc: '/a.png',
+        logoFallbackSrc: '/al.png',
         blurb: t.closing.tagline,
       }}
       columns={t.footer.columns}
@@ -74,7 +77,7 @@ export default function RivoFooter() {
         onSubscribe: () => new Promise((resolve) => window.setTimeout(resolve, 450)),
       }}
       socials={RIVO_SOCIALS}
-      legal={t.footer.legal}
+      legal={[]}
       reveal='inView'
       className='rivo-footer-surface border-t border-border'
     />
