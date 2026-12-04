@@ -70,12 +70,6 @@ export default function RivoFooter() {
       columns={t.footer.columns}
       status={{ label: t.footer.status, tone: 'ok' }}
       offices={RIVO_OFFICES}
-      newsletter={{
-        placeholder: t.footer.newsletterPlaceholder,
-        buttonLabel: t.footer.newsletterButton,
-        doneLabel: t.footer.newsletterDone,
-        onSubscribe: () => new Promise((resolve) => window.setTimeout(resolve, 450)),
-      }}
       socials={RIVO_SOCIALS}
       legal={[]}
       reveal='inView'
