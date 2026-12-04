@@ -1,0 +1,247 @@
+.about-features-wrap {
+  padding: 0;
+  margin-top: 4rem;
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 2rem;
+  padding-right: 2rem;
+  padding-bottom: 6rem;
+}
+
+.features {
+  padding: 0;
+  background: transparent;
+  position: relative;
+  overflow: visible;
+}
+
+.features-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+.features-header {
+  text-align: center;
+  margin-bottom: 3.5rem;
+}
+
+.features-title {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #171412;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  margin-bottom: 1rem;
+}
+
+.features-subtitle {
+  font-size: 1.125rem;
+  color: #6b6865;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 4rem;
+}
+
+.feature-card {
+  background: #ffffff;
+  border: 1px solid rgba(23, 20, 18, 0.08);
+  border-radius: 20px;
+  padding: 2rem;
+  transition: all 0.3s ease;
+  opacity: 0;
+  animation: slideUp 0.6s ease forwards;
+  animation-delay: var(--delay, 0s);
+  box-shadow: 0 2px 12px rgba(23, 20, 18, 0.06);
+}
+
+@keyframes slideUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+}
+
+.feature-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--accent, #171412);
+  box-shadow: 0 16px 40px rgba(23, 20, 18, 0.12),
+              0 0 0 1px var(--accent, #171412) inset;
+}
+
+.feature-card-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid rgba(23, 20, 18, 0.07);
+}
+
+.feature-icon {
+  font-size: 2.25rem;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.feature-title {
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: #171412;
+  margin: 0;
+  flex: 1;
+}
+
+.feature-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.feature-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  font-size: 0.925rem;
+  color: #4a4744;
+  line-height: 1.5;
+}
+
+.feature-check {
+  color: var(--accent, #171412);
+  font-weight: 700;
+  font-size: 1rem;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.smart-features {
+  margin-top: 4rem;
+  padding-top: 3.5rem;
+  border-top: 1px solid rgba(23, 20, 18, 0.1);
+}
+
+.smart-title {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #171412;
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.smart-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.25rem;
+}
+
+.smart-chip {
+  background: rgba(28, 224, 59, 0.06);
+  border: 1px solid rgba(28, 224, 59, 0.2);
+  border-radius: 14px;
+  padding: 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  transition: all 0.3s ease;
+  opacity: 0;
+  animation: slideUp 0.5s ease forwards;
+  animation-delay: var(--delay, 0s);
+}
+
+.smart-chip:hover {
+  background: rgba(28, 224, 59, 0.12);
+  border-color: rgba(28, 224, 59, 0.35);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 24px rgba(28, 224, 59, 0.15);
+}
+
+.smart-icon {
+  font-size: 1.75rem;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.smart-content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  flex: 1;
+  min-width: 0;
+}
+
+.smart-name {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #171412;
+  display: block;
+}
+
+.smart-desc {
+  font-size: 0.85rem;
+  color: #6b6865;
+  display: block;
+}
+
+@media (max-width: 768px) {
+  .about-features-wrap {
+    padding: 2.5rem 0 4rem;
+  }
+
+  .features-title {
+    font-size: 1.9rem;
+  }
+
+  .features-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .smart-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .feature-card {
+    padding: 1.5rem;
+  }
+
+  .feature-icon {
+    font-size: 2rem;
+  }
+
+  .feature-title {
+    font-size: 1.05rem;
+  }
+
+  .smart-chip {
+    padding: 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .feature-card,
+  .smart-chip {
+    animation: none;
+    opacity: 1;
+  }
+
+  .feature-card:hover,
+  .smart-chip:hover {
+    transform: none;
+  }
+}

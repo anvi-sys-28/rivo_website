@@ -1,0 +1,129 @@
+RIVO — CUSTOMER FEATURES
+Food, Groceries, Daily Subscriptions & Logistics
+One app. Everyday convenience.
+
+RIVO brings food ordering, groceries, fresh produce, recurring daily essentials and transport services together in one app. Customers can use one account to discover products, place orders, schedule recurring deliveries and track their orders.
+
+1. ACCOUNT & ONBOARDING
+- Branded onboarding experience.
+- Sign in using a mobile number and OTP.
+- Country code selection.
+- Location and notification permissions.
+- Manage personal profile and account details.
+- Sign out securely.
+
+2. HOME & QUICK ORDER
+- Discover food, groceries, vegetables and available services from the home screen.
+- Quick Order showcase with curated food collections.
+- Swipe through featured food and kitchen collections.
+- Open a kitchen catalogue directly using Order Now.
+- Skip the showcase and continue to the home feed.
+- View active orders and access live tracking.
+- Switch between food, grocery and logistics services.
+
+3. RIVO'S SIGNATURE FEATURES
+These are core RIVO experiences that make the platform distinctive.
+
+RIVO Crave — Swipe. Like. Discover.
+- Swipe through food cards.
+- Like or skip dishes.
+- Get smarter food picks based on your preferences and activity.
+
+RIVO AI — Your Personal Food Assistant
+- Chat with an AI food assistant that understands your taste and budget.
+- Get meal ideas and personalised food suggestions.
+- Get help deciding what to order.
+
+RIVO Together — One Cart. Everyone Adds. One Delivery.
+- Create one shared cart for a group.
+- Share the cart so everyone can add their own items.
+- Combine everyone's selections into one order with a single delivery.
+
+RIVO Budget Mode — Eat Well. Stay on Budget.
+- Set a food budget.
+- See how much of the budget remains.
+- Discover cheaper swaps to help stay within your budget.
+
+RIVO Schedule My Life — Set It Once. RIVO Repeats It.
+- Set orders to repeat automatically.
+- Schedule meals, such as lunch every day.
+- Schedule grocery orders, such as groceries every week.
+- Set recurring plans without placing the same order manually each time.
+
+RIVO Smart Notifications — Only Useful Alerts.
+- Receive useful notifications timed to your habits.
+- Get relevant reminders and order updates.
+- Avoid unnecessary alerts through more personalised notifications.
+
+RIVO Daily — Everyday Essentials on Subscription
+- Subscribe to everyday essentials from participating stores.
+- Set recurring doorstep deliveries for products such as milk, bread, eggs, fruits and vegetables.
+- Choose a preferred delivery time, such as 7:00 AM.
+- Choose daily, alternate-day, selected-day or weekly schedules.
+- View upcoming deliveries and manage subscriptions.
+- Pause, resume, skip, modify or cancel subscriptions, subject to store availability and cut-off times.
+- Track individual deliveries where available.
+
+RIVO Daily is the dedicated store-based subscription experience for everyday essentials. RIVO Schedule My Life supports broader repeating plans for meals, grocery orders and other eligible services.
+
+4. LOGISTICS & TRANSPORT
+- Book a vehicle for moving parcels or cargo.
+- Choose from available vehicle categories, such as bike, three-wheeler, mini-truck, truck or refrigerated vehicle.
+- Add pickup and drop-off locations.
+- Add multiple stops where supported.
+- Enter contact names and phone numbers for pickup and delivery.
+- Add full address details and use the location picker where available.
+- Enter cargo category, description, weight and quantity.
+- Mark cargo as fragile or requiring refrigeration.
+- Choose immediate or scheduled booking.
+- View the fare estimate before confirming.
+- Place a transport booking.
+- Track the booking through its status timeline and map when available.
+- Request a custom freight quotation where offered.
+- Review a quotation and accept or decline it.
+- Convert an accepted quotation into a tracked booking.
+
+5. CART, CHECKOUT & PAYMENTS
+- Review items before placing an order.
+- Add, remove or update product quantities.
+- Select or manage delivery addresses.
+- Review applicable charges and order totals.
+- Complete checkout using the payment methods available in the app.
+- View payment status and transaction history where available.
+- Access order and payment information from the relevant order details.
+
+6. ADDRESSES
+- Save multiple delivery addresses.
+- Add a label such as Home or Work.
+- Save contact details and full address information.
+- Select a default address.
+- Choose an address during checkout or subscription setup.
+
+7. ORDERS & LIVE TRACKING
+- View current and previous orders.
+- Filter orders by status where available.
+- Open order details and view the status timeline.
+- Follow delivery progress through live tracking when available.
+- View delivery or booking event updates.
+- Access tracking for food, grocery and logistics orders.
+
+8. NOTIFICATIONS & SUPPORT
+- Receive relevant order and delivery notifications.
+- View in-app notifications.
+- Receive subscription reminders and delivery updates where supported.
+- Contact support through the in-app support or complaint screen.
+- Raise an issue related to an order or delivery.
+
+9. BUSINESS & FACTORY ACCOUNTS
+- Create or use an Individual, Business or Factory account, where eligible.
+- Access the pricing applicable to the selected account type.
+- Shop for business or factory requirements using the available catalogue.
+- Use RIVO for food, groceries and logistics through the same account.
+
+
+RIVO
+Food, Groceries & Logistics — One Platform.
+Delivering More, For Everyone.
+
+FEATURE AVAILABILITY
+Features, products, payment methods, delivery options, subscription schedules and tracking availability may vary by location, store, account type and production configuration. The app will show the options available for the customer's selected service area.

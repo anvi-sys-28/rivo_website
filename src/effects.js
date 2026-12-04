@@ -17,7 +17,7 @@ export function initEffects() {
   const handWrap = document.getElementById("handWrap");
   const canvas = document.getElementById("handCanvas");
   const video = document.getElementById("handVideo");
-  if (!hero || !canvas || !video) return () => {};
+  const hasLegacyHero = Boolean(hero && canvas && video);
 
   /* ------------------------------------------------------------ pointer -- */
 
@@ -53,12 +53,16 @@ export function initEffects() {
     pointer.inside = true;
     glare(event.clientX, event.clientY);
   };
-  window.addEventListener("pointermove", onPointerMove, { passive: true });
+  if (hasLegacyHero) {
+    window.addEventListener("pointermove", onPointerMove, { passive: true });
+  }
 
   const onDocumentLeave = () => {
     pointer.inside = false;
   };
-  document.addEventListener("pointerleave", onDocumentLeave);
+  if (hasLegacyHero) {
+    document.addEventListener("pointerleave", onDocumentLeave);
+  }
 
   /* --------------------------------------------------------------- menu --- */
 
@@ -349,51 +353,55 @@ export function initEffects() {
 
   /* ------------------------------------------------------------- start up - */
 
-  gl = initGl();
+  if (hasLegacyHero) {
+    gl = initGl();
 
-  stillImage = new Image();
-  stillImage.decoding = "async";
-  stillImage.src = "assets/hand-still.webp";
-  const showStill = () => {
-    if (gl) {
-      draw(stillImage);
-      lastUploaded = stillImage;
+    stillImage = new Image();
+    stillImage.decoding = "async";
+    stillImage.src = "assets/hand-still.webp";
+    const showStill = () => {
+      if (gl) {
+        draw(stillImage);
+        lastUploaded = stillImage;
+      } else {
+        keyStillToCanvas();
+      }
+    };
+    if (typeof stillImage.decode === "function") {
+      stillImage
+        .decode()
+        .then(showStill)
+        .catch(() => stillImage.addEventListener("load", showStill, { once: true }));
     } else {
-      keyStillToCanvas();
+      stillImage.addEventListener("load", showStill, { once: true });
     }
-  };
-  if (typeof stillImage.decode === "function") {
-    stillImage
-      .decode()
-      .then(showStill)
-      .catch(() => stillImage.addEventListener("load", showStill, { once: true }));
-  } else {
-    stillImage.addEventListener("load", showStill, { once: true });
-  }
 
-  if (reduceMotion) {
-    video.removeAttribute("autoplay");
-    video.pause();
-  }
-
-  video.addEventListener("loadeddata", () => {
-    if (!reduceMotion) startVideo();
-  });
-
-  if (!reduceMotion) {
-    video.load();
-    video.addEventListener("ended", () => {
+    if (reduceMotion) {
+      video.removeAttribute("autoplay");
       video.pause();
+    }
+
+    video.addEventListener("loadeddata", () => {
+      if (!reduceMotion) startVideo();
     });
+
+    if (!reduceMotion) {
+      video.load();
+      video.addEventListener("ended", () => {
+        video.pause();
+      });
+    }
   }
 
   const onFirstGesture = () => {
-    if (awaitingGesture) {
+    if (awaitingGesture && video) {
       awaitingGesture = false;
       video.play().catch(() => {});
     }
   };
-  window.addEventListener("pointerdown", onFirstGesture, { passive: true });
+  if (hasLegacyHero) {
+    window.addEventListener("pointerdown", onFirstGesture, { passive: true });
+  }
 
   /* ---------------------------------------------------------- about section */
 
@@ -477,8 +485,10 @@ export function initEffects() {
   window.addEventListener("resize", onScroll);
 
   revealStatement();
-  rafId = requestAnimationFrame(tick);
-  requestAnimationFrame(() => document.getElementById("cards")?.classList.add("donuts-in"));
+  if (hasLegacyHero) {
+    rafId = requestAnimationFrame(tick);
+    requestAnimationFrame(() => document.getElementById("cards")?.classList.add("donuts-in"));
+  }
 
   return () => {
     running = false;
@@ -498,7 +508,7 @@ export function initEffects() {
       const loseCtx = gl.getExtension("WEBGL_lose_context");
       loseCtx?.loseContext();
     }
-    video.pause();
+    video?.pause();
   };
 }
 

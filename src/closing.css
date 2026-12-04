@@ -1,13 +1,13 @@
 
 /* ============================== CLOSING · FAQ + FOOTER ============================== */
 
-.closing{--u:min(calc(100vw/1600),calc(100vh/940));--rv-cream:#f2ffe6;--rv-mid:#b8cc9a;--rv-line:rgba(200,255,0,.14);--rv-glass:rgba(10,20,6,.78);position:relative;min-height:100svh;overflow:hidden;background:#040705;color:var(--rv-cream)}
+.closing{--u:min(calc(100vw/1600),calc(100vh/940));--rv-cream:#f2ffe6;--rv-mid:#b8cc9a;--rv-line:rgba(200,255,0,.14);--rv-glass:rgba(10,20,6,.78);position:relative;overflow:hidden;background:#040705;color:var(--rv-cream)}
 .closing *{box-sizing:border-box}
 .closing a{color:inherit;text-decoration:none}
 .closing button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:left}
 .closing ul{list-style:none;margin:0;padding:0}
 .closing .dots-bg{position:absolute;inset:0;width:100%;height:100%;display:block}
-.closing .content{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;min-height:100svh;padding:calc(64*var(--u)) calc(28*var(--u)) calc(28*var(--u))}
+.closing .content{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;padding:calc(68*var(--u)) calc(28*var(--u)) calc(84*var(--u))}
 .closing h2{font-size:calc(40*var(--u));font-weight:600;letter-spacing:-.02em;text-align:center;margin:0}
 .closing .faq{width:calc(688*var(--u));margin-top:calc(22*var(--u));padding:calc(4*var(--u)) calc(21*var(--u));background:var(--rv-glass);border:1px solid rgba(200,255,0,.14);border-radius:calc(6*var(--u));-webkit-backdrop-filter:blur(calc(10*var(--u)));backdrop-filter:blur(calc(10*var(--u)));box-shadow:0 calc(20*var(--u)) calc(60*var(--u)) rgba(0,0,0,.45)}
 .closing .q{border-bottom:1px solid var(--rv-line)}
