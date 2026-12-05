@@ -9,75 +9,75 @@ interface CatalogItem {
 
 const DISH_ITEMS: CatalogItem[] = [
   // Col 1
-  { label: 'Pasta', src: '/dish/Gemini_Generated_Image_jhqk1ejhqk1ejhqk.png' },
-  { label: 'Shawarma', src: '/dish/Gemini_Generated_Image_7wnvb17wnvb17wnv (1).png' },
+  { label: 'Pasta', src: '/dish/Gemini_Generated_Image_jhqk1ejhqk1ejhqk.webp' },
+  { label: 'Shawarma', src: '/dish/Gemini_Generated_Image_7wnvb17wnvb17wnv (1).webp' },
   // Col 2
-  { label: 'Dosa', src: '/dish/Gemini_Generated_Image_jhqk1ejhqk1ejhqk (1).png' },
-  { label: 'Ramen', src: '/dish/Gemini_Generated_Image_5mymuj5mymuj5mym (1).png' },
+  { label: 'Dosa', src: '/dish/Gemini_Generated_Image_jhqk1ejhqk1ejhqk (1).webp' },
+  { label: 'Ramen', src: '/dish/Gemini_Generated_Image_5mymuj5mymuj5mym (1).webp' },
   // Col 3
-  { label: 'Pure Veg', src: '/dish/Gemini_Generated_Image_jhqk1ejhqk1ejhqk (2).png' },
-  { label: 'Salad', src: '/dish/Gemini_Generated_Image_5mymuj5mymuj5mym.png' },
+  { label: 'Pure Veg', src: '/dish/Gemini_Generated_Image_jhqk1ejhqk1ejhqk (2).webp' },
+  { label: 'Salad', src: '/dish/Gemini_Generated_Image_5mymuj5mymuj5mym.webp' },
   // Col 4
-  { label: 'Uthappam', src: '/dish/Gemini_Generated_Image_jhqk1ejhqk1ejhqk (3).png' },
-  { label: 'Pancakes', src: '/dish/Gemini_Generated_Image_5mymuj5mymuj5mym (3).png' },
+  { label: 'Uthappam', src: '/dish/Gemini_Generated_Image_jhqk1ejhqk1ejhqk (3).webp' },
+  { label: 'Pancakes', src: '/dish/Gemini_Generated_Image_5mymuj5mymuj5mym (3).webp' },
   // Col 5
-  { label: 'Burgers', src: '/dish/Gemini_Generated_Image_bhmc1cbhmc1cbhmc.png' },
-  { label: 'Ice Cream', src: '/dish/Gemini_Generated_Image_5mymuj5mymuj5mym (2).png' },
+  { label: 'Burgers', src: '/dish/Gemini_Generated_Image_bhmc1cbhmc1cbhmc.webp' },
+  { label: 'Ice Cream', src: '/dish/Gemini_Generated_Image_5mymuj5mymuj5mym (2).webp' },
   // Col 6
-  { label: 'Pizzas', src: '/dish/Gemini_Generated_Image_bhmc1cbhmc1cbhmc (1).png' },
-  { label: 'Tacos', src: '/dish/Gemini_Generated_Image_bhmc1cbhmc1cbhmc (3).png' },
+  { label: 'Pizzas', src: '/dish/Gemini_Generated_Image_bhmc1cbhmc1cbhmc (1).webp' },
+  { label: 'Tacos', src: '/dish/Gemini_Generated_Image_bhmc1cbhmc1cbhmc (3).webp' },
   // Col 7
-  { label: 'Fried Chicken', src: '/dish/Gemini_Generated_Image_7wnvb17wnvb17wnv (2).png' },
-  { label: 'Sushi', src: '/dish/Gemini_Generated_Image_bhmc1cbhmc1cbhmc (2).png' },
+  { label: 'Fried Chicken', src: '/dish/Gemini_Generated_Image_7wnvb17wnvb17wnv (2).webp' },
+  { label: 'Sushi', src: '/dish/Gemini_Generated_Image_bhmc1cbhmc1cbhmc (2).webp' },
   // Col 8
-  { label: 'Sandwiches', src: '/dish/Gemini_Generated_Image_cszxb4cszxb4cszx.png' },
-  { label: 'Poke Bowl', src: '/dish/Gemini_Generated_Image_cszxb4cszxb4cszx (1).png' },
+  { label: 'Sandwiches', src: '/dish/Gemini_Generated_Image_cszxb4cszxb4cszx.webp' },
+  { label: 'Poke Bowl', src: '/dish/Gemini_Generated_Image_cszxb4cszxb4cszx (1).webp' },
   // Col 9
-  { label: 'Iced Coffee', src: '/dish/Gemini_Generated_Image_7wnvb17wnvb17wnv (3).png' },
-  { label: 'Cheesecake', src: '/dish/Gemini_Generated_Image_cszxb4cszxb4cszx (2).png' },
+  { label: 'Iced Coffee', src: '/dish/Gemini_Generated_Image_7wnvb17wnvb17wnv (3).webp' },
+  { label: 'Cheesecake', src: '/dish/Gemini_Generated_Image_cszxb4cszxb4cszx (2).webp' },
   // Col 10
-  { label: 'Grilled Salmon', src: '/dish/Gemini_Generated_Image_d9kxt4d9kxt4d9kx.png' },
-  { label: 'Waffles', src: '/dish/Gemini_Generated_Image_d9kxt4d9kxt4d9kx (2).png' },
+  { label: 'Grilled Salmon', src: '/dish/Gemini_Generated_Image_d9kxt4d9kxt4d9kx.webp' },
+  { label: 'Waffles', src: '/dish/Gemini_Generated_Image_d9kxt4d9kxt4d9kx (2).webp' },
   // Col 11 (scrolls in)
-  { label: 'Steak Grill', src: '/dish/Gemini_Generated_Image_7wnvb17wnvb17wnv.png' },
-  { label: 'BBQ Ribs', src: '/dish/Gemini_Generated_Image_d9kxt4d9kxt4d9kx (1).png' },
+  { label: 'Steak Grill', src: '/dish/Gemini_Generated_Image_7wnvb17wnvb17wnv.webp' },
+  { label: 'BBQ Ribs', src: '/dish/Gemini_Generated_Image_d9kxt4d9kxt4d9kx (1).webp' },
   // Col 12 (scrolls in)
-  { label: 'Brownie', src: '/dish/Gemini_Generated_Image_cszxb4cszxb4cszx (3).png' },
-  { label: 'Acai Bowl', src: '/dish/Gemini_Generated_Image_d9kxt4d9kxt4d9kx (3).png' },
+  { label: 'Brownie', src: '/dish/Gemini_Generated_Image_cszxb4cszxb4cszx (3).webp' },
+  { label: 'Acai Bowl', src: '/dish/Gemini_Generated_Image_d9kxt4d9kxt4d9kx (3).webp' },
 ];
 
 const FRESH_ITEMS: CatalogItem[] = [
-  { label: 'Fresh Vegetables', src: '/fresh/Gemini_Generated_Image_9teua29teua29teu.png' },
-  { label: 'Broccoli and Spinach', src: '/fresh/Gemini_Generated_Image_9teua29teua29teu (1).png' },
-  { label: 'Tomatoes and Peppers', src: '/fresh/Gemini_Generated_Image_9teua29teua29teu (2).png' },
-  { label: 'Potatoes and Onions', src: '/fresh/Gemini_Generated_Image_9teua29teua29teu (3).png' },
-  { label: 'Bok Choy and Cabbage', src: '/fresh/Gemini_Generated_Image_mspo2nmspo2nmspo.png' },
-  { label: 'Avocados and Radish', src: '/fresh/Gemini_Generated_Image_mspo2nmspo2nmspo (1).png' },
-  { label: 'Artichokes and Fennel', src: '/fresh/Gemini_Generated_Image_mspo2nmspo2nmspo (2).png' },
-  { label: 'Kale, Basil and Chard', src: '/fresh/Gemini_Generated_Image_mspo2nmspo2nmspo (3).png' },
-  { label: 'Zucchini and Green Beans', src: '/fresh/Gemini_Generated_Image_sry9x9sry9x9sry9.png' },
-  { label: 'Eggplant and Garlic', src: '/fresh/Gemini_Generated_Image_sry9x9sry9x9sry9 (1).png' },
-  { label: 'Sweet Corn and Yams', src: '/fresh/Gemini_Generated_Image_sry9x9sry9x9sry9 (2).png' },
-  { label: 'Lettuce and Asparagus', src: '/fresh/Gemini_Generated_Image_sry9x9sry9x9sry9 (3).png' },
-  { label: 'Pumpkin and Ginger', src: '/fresh/Gemini_Generated_Image_76ulei76ulei76ul.png' },
-  { label: 'Celery and Leeks', src: '/fresh/Gemini_Generated_Image_76ulei76ulei76ul (1).png' },
-  { label: 'Radish and Beetroot', src: '/fresh/Gemini_Generated_Image_76ulei76ulei76ul (2).png' },
-  { label: 'Chillies and Peppers', src: '/fresh/Gemini_Generated_Image_76ulei76ulei76ul (3).png' },
+  { label: 'Fresh Vegetables', src: '/fresh/Gemini_Generated_Image_9teua29teua29teu.webp' },
+  { label: 'Broccoli and Spinach', src: '/fresh/Gemini_Generated_Image_9teua29teua29teu (1).webp' },
+  { label: 'Tomatoes and Peppers', src: '/fresh/Gemini_Generated_Image_9teua29teua29teu (2).webp' },
+  { label: 'Potatoes and Onions', src: '/fresh/Gemini_Generated_Image_9teua29teua29teu (3).webp' },
+  { label: 'Bok Choy and Cabbage', src: '/fresh/Gemini_Generated_Image_mspo2nmspo2nmspo.webp' },
+  { label: 'Avocados and Radish', src: '/fresh/Gemini_Generated_Image_mspo2nmspo2nmspo (1).webp' },
+  { label: 'Artichokes and Fennel', src: '/fresh/Gemini_Generated_Image_mspo2nmspo2nmspo (2).webp' },
+  { label: 'Kale, Basil and Chard', src: '/fresh/Gemini_Generated_Image_mspo2nmspo2nmspo (3).webp' },
+  { label: 'Zucchini and Green Beans', src: '/fresh/Gemini_Generated_Image_sry9x9sry9x9sry9.webp' },
+  { label: 'Eggplant and Garlic', src: '/fresh/Gemini_Generated_Image_sry9x9sry9x9sry9 (1).webp' },
+  { label: 'Sweet Corn and Yams', src: '/fresh/Gemini_Generated_Image_sry9x9sry9x9sry9 (2).webp' },
+  { label: 'Lettuce and Asparagus', src: '/fresh/Gemini_Generated_Image_sry9x9sry9x9sry9 (3).webp' },
+  { label: 'Pumpkin and Ginger', src: '/fresh/Gemini_Generated_Image_76ulei76ulei76ul.webp' },
+  { label: 'Celery and Leeks', src: '/fresh/Gemini_Generated_Image_76ulei76ulei76ul (1).webp' },
+  { label: 'Radish and Beetroot', src: '/fresh/Gemini_Generated_Image_76ulei76ulei76ul (2).webp' },
+  { label: 'Chillies and Peppers', src: '/fresh/Gemini_Generated_Image_76ulei76ulei76ul (3).webp' },
 ];
 
 const CARGO_ITEMS: CatalogItem[] = [
-  { label: 'Sofas and Living Room', src: '/cargo/Gemini_Generated_Image_5m29qm5m29qm5m29.png' },
-  { label: 'Beds and Mattresses', src: '/cargo/Gemini_Generated_Image_3m5ewt3m5ewt3m5e (1).png' },
-  { label: 'Moving Boxes & Packing', src: '/cargo/Gemini_Generated_Image_3m5ewt3m5ewt3m5e (2).png' },
-  { label: 'TVs and Washers', src: '/cargo/Gemini_Generated_Image_5m29qm5m29qm5m29 (3).png' },
-  { label: 'Fridges and Appliances', src: '/cargo/Gemini_Generated_Image_3m5ewt3m5ewt3m5e.png' },
-  { label: 'Dining Tables & Chairs', src: '/cargo/Gemini_Generated_Image_3m5ewt3m5ewt3m5e (3).png' },
-  { label: 'Office Desks & Chairs', src: '/cargo/Gemini_Generated_Image_rue9sqrue9sqrue9.png' },
-  { label: 'Motorcycles & Bikes', src: '/cargo/Gemini_Generated_Image_5m29qm5m29qm5m29 (1).png' },
-  { label: 'Cars and Vehicles', src: '/cargo/Gemini_Generated_Image_5m29qm5m29qm5m29 (2).png' },
-  { label: 'Gym and Treadmills', src: '/cargo/Gemini_Generated_Image_rue9sqrue9sqrue9 (1).png' },
-  { label: 'Musical Instruments', src: '/cargo/Gemini_Generated_Image_rue9sqrue9sqrue9 (2).png' },
-  { label: 'Commercial Pallets', src: '/cargo/Gemini_Generated_Image_rue9sqrue9sqrue9 (3).png' },
+  { label: 'Sofas and Living Room', src: '/cargo/Gemini_Generated_Image_5m29qm5m29qm5m29.webp' },
+  { label: 'Beds and Mattresses', src: '/cargo/Gemini_Generated_Image_3m5ewt3m5ewt3m5e (1).webp' },
+  { label: 'Moving Boxes & Packing', src: '/cargo/Gemini_Generated_Image_3m5ewt3m5ewt3m5e (2).webp' },
+  { label: 'TVs and Washers', src: '/cargo/Gemini_Generated_Image_5m29qm5m29qm5m29 (3).webp' },
+  { label: 'Fridges and Appliances', src: '/cargo/Gemini_Generated_Image_3m5ewt3m5ewt3m5e.webp' },
+  { label: 'Dining Tables & Chairs', src: '/cargo/Gemini_Generated_Image_3m5ewt3m5ewt3m5e (3).webp' },
+  { label: 'Office Desks & Chairs', src: '/cargo/Gemini_Generated_Image_rue9sqrue9sqrue9.webp' },
+  { label: 'Motorcycles & Bikes', src: '/cargo/Gemini_Generated_Image_5m29qm5m29qm5m29 (1).webp' },
+  { label: 'Cars and Vehicles', src: '/cargo/Gemini_Generated_Image_5m29qm5m29qm5m29 (2).webp' },
+  { label: 'Gym and Treadmills', src: '/cargo/Gemini_Generated_Image_rue9sqrue9sqrue9 (1).webp' },
+  { label: 'Musical Instruments', src: '/cargo/Gemini_Generated_Image_rue9sqrue9sqrue9 (2).webp' },
+  { label: 'Commercial Pallets', src: '/cargo/Gemini_Generated_Image_rue9sqrue9sqrue9 (3).webp' },
 ];
 
 function useHorizontalScroll() {
@@ -234,7 +234,7 @@ function RivoAppBanner() {
       <div className="rivo-app-left">
         <div className="rivo-app-brand">
           <img
-            src="/a.png"
+            src="/a.webp"
             alt="RIVO"
             className="rivo-app-logo"
           />
@@ -248,25 +248,25 @@ function RivoAppBanner() {
 
       <div className="rivo-app-right">
         <img
-          src={encodeURI('/dish/Gemini_Generated_Image_bhmc1cbhmc1cbhmc (2).png')}
+          src={encodeURI('/dish/Gemini_Generated_Image_bhmc1cbhmc1cbhmc (2).webp')}
           alt=""
           aria-hidden="true"
           className="rivo-float-item rivo-float-top-left"
         />
         <img
-          src="/dish/Gemini_Generated_Image_bhmc1cbhmc1cbhmc.png"
+          src="/dish/Gemini_Generated_Image_bhmc1cbhmc1cbhmc.webp"
           alt=""
           aria-hidden="true"
           className="rivo-float-item rivo-float-bottom-left"
         />
         <img
-          src="/dish/Gemini_Generated_Image_d9kxt4d9kxt4d9kx.png"
+          src="/dish/Gemini_Generated_Image_d9kxt4d9kxt4d9kx.webp"
           alt=""
           aria-hidden="true"
           className="rivo-float-item rivo-float-top-right"
         />
         <img
-          src="/fresh/Gemini_Generated_Image_9teua29teua29teu.png"
+          src="/fresh/Gemini_Generated_Image_9teua29teua29teu.webp"
           alt=""
           aria-hidden="true"
           className="rivo-float-item rivo-float-bottom-right"

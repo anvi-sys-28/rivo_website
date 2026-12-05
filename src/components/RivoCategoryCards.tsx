@@ -20,7 +20,7 @@ const HERO_CARDS: HeroCategoryCard[] = [
   {
     id: 'fresh-vegetables',
     lines: ['Fresh', 'Vegetables'],
-    image: '/fresh/Gemini_Generated_Image_9teua29teua29teu.png',
+    image: '/fresh/Gemini_Generated_Image_9teua29teua29teu.webp',
     backdrop:
       'radial-gradient(circle at 55% 32%, #4a7c2c 0%, #1d3a10 58%, #0b1606 100%)',
     icon: <ShoppingBasket className='rivo-hc-icon' strokeWidth={1.8} aria-hidden='true' />,
@@ -28,7 +28,7 @@ const HERO_CARDS: HeroCategoryCard[] = [
   {
     id: 'food-delivery',
     lines: ['Food', 'Delivery'],
-    image: '/dish/Gemini_Generated_Image_jhqk1ejhqk1ejhqk (1).png',
+    image: '/dish/Gemini_Generated_Image_jhqk1ejhqk1ejhqk (1).webp',
     backdrop:
       'radial-gradient(circle at 55% 35%, #7c491e 0%, #3a1f0b 58%, #140a03 100%)',
     icon: <Utensils className='rivo-hc-icon' strokeWidth={1.8} aria-hidden='true' />,
@@ -36,7 +36,7 @@ const HERO_CARDS: HeroCategoryCard[] = [
   {
     id: 'groceries',
     lines: ['Groceries'],
-    image: '/fresh/Gemini_Generated_Image_9teua29teua29teu (3).png',
+    image: '/fresh/Gemini_Generated_Image_9teua29teua29teu (3).webp',
     backdrop:
       'radial-gradient(circle at 55% 35%, #8b6a3e 0%, #3e2e19 58%, #141009 100%)',
     icon: <ShoppingCart className='rivo-hc-icon' strokeWidth={1.8} aria-hidden='true' />,
@@ -44,7 +44,7 @@ const HERO_CARDS: HeroCategoryCard[] = [
   {
     id: 'cargo-parcels',
     lines: ['Cargo', '& Parcels'],
-    image: '/cargo/Gemini_Generated_Image_5m29qm5m29qm5m29.png',
+    image: '/cargo/Gemini_Generated_Image_5m29qm5m29qm5m29.webp',
     backdrop:
       'radial-gradient(circle at 55% 32%, #7a818b 0%, #3d4249 58%, #14171a 100%)',
     icon: <Package className='rivo-hc-icon' strokeWidth={1.8} aria-hidden='true' />,

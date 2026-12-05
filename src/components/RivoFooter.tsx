@@ -63,8 +63,8 @@ export default function RivoFooter() {
       wordmark='RIVO'
       brand={{
         name: 'RIVO',
-        logoSrc: '/a.png',
-        logoFallbackSrc: '/al.png',
+        logoSrc: '/a.webp',
+        logoFallbackSrc: '/al.webp',
         blurb: t.closing.tagline,
       }}
       columns={t.footer.columns}

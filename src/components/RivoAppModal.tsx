@@ -40,7 +40,7 @@ const RIVO_APPS: AppItem[] = [
     audience: 'For Customers',
     description:
       'Quick Order food, fresh vegetables, groceries & city parcels in one tap.',
-    cover: '/CC.png',
+    cover: '/CC.webp',
     coverVariant: 'icon',
   },
   {
@@ -49,7 +49,7 @@ const RIVO_APPS: AppItem[] = [
     audience: 'For Delivery Partners',
     description:
       'Accept nearby trips with clear upfront earnings and zero hidden deductions.',
-    cover: '/p.png',
+    cover: '/p.webp',
     coverVariant: 'portrait',
   },
   {
@@ -58,7 +58,7 @@ const RIVO_APPS: AppItem[] = [
     audience: 'For Restaurant & Grocery Owners',
     description:
       'List Quick Order dishes, manage daily store stock & track every dispatch live.',
-    cover: '/ro.png',
+    cover: '/ro.webp',
     coverVariant: 'icon',
   },
 ];

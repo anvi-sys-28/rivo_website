@@ -51,7 +51,7 @@ export default function RivoStickyNav() {
         }}
       >
         <img
-          src="/a.png"
+          src="/a.webp"
           alt="RIVO"
           style={{ height: '28px', width: 'auto', objectFit: 'contain' }}
           onError={(e) => {

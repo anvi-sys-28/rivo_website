@@ -552,11 +552,11 @@ const MaskedWord = ({ text, delay, from, reverse = false, decorateO = false }: M
               {isDecoratedO && (
                 <span aria-hidden className='rivo-o-face'>
                   <span className='rivo-o-inner-tint' />
-                  <img src='/eyebrow.png' alt='' className='rivo-o-eyebrow' />
-                  <img src='/glass.png' alt='' className='rivo-o-glass' />
-                  <img src='/smile.png' alt='' className='rivo-o-smile' />
+                  <img src='/eyebrow.webp' alt='' className='rivo-o-eyebrow' />
+                  <img src='/glass.webp' alt='' className='rivo-o-glass' />
+                  <img src='/smile.webp' alt='' className='rivo-o-smile' />
                   <img
-                    src={encodeURI('/Three Black Burst Accent Rays.png')}
+                    src={encodeURI('/Three Black Burst Accent Rays.webp')}
                     alt=''
                     className='rivo-o-rays'
                   />

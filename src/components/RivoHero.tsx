@@ -9,8 +9,8 @@ const BASE_HERO_CONFIG: Pick<EliasProps, 'brand' | 'name' | 'socialLinks'> = {
   brand: {
     name: 'RIVO',
     href: '#top',
-    logoSrc: '/al.png',
-    fallbackLogoSrc: '/CC.png',
+    logoSrc: '/al.webp',
+    fallbackLogoSrc: '/CC.webp',
   },
   name: {
     first: 'RIVO',
