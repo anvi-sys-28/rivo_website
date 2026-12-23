@@ -33,9 +33,24 @@ function toChineseChar(ch, idx) {
   return FALLBACK_ZH[code % FALLBACK_ZH.length];
 }
 
+const SESSION_KEY = "glmllm_session";
+const SESSION_TTL_MS = 30 * 60 * 1000;
+
+function readSession() {
+  try {
+    const raw = localStorage.getItem(SESSION_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    if (parsed?.expiresAt > Date.now()) return parsed;
+    localStorage.removeItem(SESSION_KEY);
+  } catch {}
+  return null;
+}
+
 export default function GlmLlmPage() {
-  const [step, setStep] = useState("user"); // "user" | "password" | "welcome"
-  const [selectedUser, setSelectedUser] = useState("");
+  const initialSession = readSession();
+  const [step, setStep] = useState(initialSession ? "welcome" : "user"); // "user" | "password" | "welcome"
+  const [selectedUser, setSelectedUser] = useState(initialSession?.user ?? "");
   const [userError, setUserError] = useState("");
   const [typed, setTyped] = useState("");
   const [matches, setMatches] = useState({});
@@ -79,6 +94,16 @@ export default function GlmLlmPage() {
     if (step === "password") {
       inputRef.current?.focus();
     }
+    if (step !== "welcome") return;
+    const session = readSession();
+    const remaining = session ? Math.max(0, session.expiresAt - Date.now()) : SESSION_TTL_MS;
+    const id = window.setTimeout(() => {
+      localStorage.removeItem(SESSION_KEY);
+      setStep("user");
+      setSelectedUser("");
+      setTyped("");
+    }, remaining);
+    return () => window.clearTimeout(id);
   }, [step]);
 
   const handleUserChange = (e) => {
@@ -135,6 +160,10 @@ export default function GlmLlmPage() {
       });
       const data = await res.json();
       if (res.ok && data.ok) {
+        localStorage.setItem(
+          SESSION_KEY,
+          JSON.stringify({ user: selectedUser, expiresAt: Date.now() + SESSION_TTL_MS })
+        );
         setStep("welcome");
       } else {
         setPwError("> 密码错误，请重新输入 (Invalid password)");
@@ -147,6 +176,7 @@ export default function GlmLlmPage() {
   };
 
   const handleExit = () => {
+    localStorage.removeItem(SESSION_KEY);
     if (step === "password" || step === "welcome") {
       setStep("user");
       setSelectedUser("");
