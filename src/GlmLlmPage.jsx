@@ -30,7 +30,7 @@ function toChineseChar(ch, idx) {
   return FALLBACK_ZH[code % FALLBACK_ZH.length];
 }
 
-const SESSION_KEY = "glmllm_session";
+const SESSION_KEY = "glmllm_session_v2";
 const SESSION_TTL_MS = 30 * 60 * 1000;
 
 function readSession() {
