@@ -1,7 +1,4 @@
 import { useEffect, useRef, useState } from "react";
-import { GLASS_CUBE_PALETTES, GlassCube } from "@/components/ui/glass-cube";
-import GlyphMoundVoiceInput from "@/components/ui/glyph-mound-voice-input";
-import MorphOrb from "@/components/ui/ai-thiking-orb-and-input";
 
 const USERS = [
   { id: "rohan", label: "罗汉", en: "Rohan" },
@@ -47,9 +44,243 @@ function readSession() {
   return null;
 }
 
+function LiveTelemetryGraph() {
+  const [series, setSeries] = useState(() =>
+    Array.from({ length: 24 }, (_, i) => ({
+      t: i,
+      voltage: 1.18 + Math.sin(i * 0.4) * 0.06,
+      gpu: 62 + Math.sin(i * 0.35) * 14,
+      cpu: 44 + Math.cos(i * 0.3) * 12,
+      temp: 71 + Math.sin(i * 0.25) * 8,
+    }))
+  );
+
+  useEffect(() => {
+    const id = window.setInterval(() => {
+      setSeries((prev) => {
+        const last = prev[prev.length - 1];
+        const next = {
+          t: last.t + 1,
+          voltage: +(1.16 + Math.random() * 0.12).toFixed(2),
+          gpu: Math.round(55 + Math.random() * 35),
+          cpu: Math.round(35 + Math.random() * 35),
+          temp: Math.round(68 + Math.random() * 20),
+        };
+        return [...prev.slice(1), next];
+      });
+    }, 1000);
+    return () => window.clearInterval(id);
+  }, []);
+
+  const latest = series[series.length - 1];
+  const toPath = (key, min, max) =>
+    series
+      .map((pt, i) => {
+        const x = (i / (series.length - 1)) * 560;
+        const norm = Math.max(0, Math.min(1, (pt[key] - min) / (max - min)));
+        const y = 150 - norm * 130;
+        return `${i === 0 ? "M" : "L"}${x.toFixed(1)},${y.toFixed(1)}`;
+      })
+      .join(" ");
+
+  return (
+    <div className="border border-[#3f3f46] bg-[#111213] p-4 font-mono">
+      <div className="mb-3 flex items-center justify-between bg-[#e5e5e5] px-2.5 py-1 text-xs font-bold text-[#111213]">
+        <span>系统实时遥测 · LIVE SYSTEM TELEMETRY</span>
+        <span>1000ms</span>
+      </div>
+
+      <div className="mb-4 grid grid-cols-4 gap-2 text-xs">
+        <div className="border border-[#3f3f46] bg-[#141517] p-2.5">
+          <div className="text-[#a1a1aa]">电压 · VOLTAGE</div>
+          <div className="mt-1 text-lg font-bold text-[#38bdf8]">{latest.voltage} V</div>
+        </div>
+        <div className="border border-[#3f3f46] bg-[#141517] p-2.5">
+          <div className="text-[#a1a1aa]">GPU 使用率</div>
+          <div className="mt-1 text-lg font-bold text-[#22c55e]">{latest.gpu}%</div>
+        </div>
+        <div className="border border-[#3f3f46] bg-[#141517] p-2.5">
+          <div className="text-[#a1a1aa]">CPU 使用率</div>
+          <div className="mt-1 text-lg font-bold text-[#facc15]">{latest.cpu}%</div>
+        </div>
+        <div className="border border-[#ef4444]/60 bg-[#1f1215] p-2.5">
+          <div className="text-[#fca5a5]">核心温度 · HEAT</div>
+          <div className="mt-1 text-lg font-bold text-[#ef4444]">{latest.temp}°C</div>
+        </div>
+      </div>
+
+      <div className="border border-[#3f3f46] bg-[#0b0c0e] p-2">
+        <svg viewBox="0 0 560 160" className="h-44 w-full">
+          {[32, 64, 96, 128].map((y) => (
+            <line key={y} x1="0" y1={y} x2="560" y2={y} stroke="#27272a" strokeDasharray="3 3" />
+          ))}
+          <path d={toPath("voltage", 1.0, 1.4)} fill="none" stroke="#38bdf8" strokeWidth="2" />
+          <path d={toPath("gpu", 0, 100)} fill="none" stroke="#22c55e" strokeWidth="2" />
+          <path d={toPath("cpu", 0, 100)} fill="none" stroke="#facc15" strokeWidth="2" />
+          <path d={toPath("temp", 40, 100)} fill="none" stroke="#ef4444" strokeWidth="2.5" />
+        </svg>
+      </div>
+    </div>
+  );
+}
+
+function ApiWorkspace() {
+  const [keyName, setKeyName] = useState("glmllm-prod-key");
+  const [keys, setKeys] = useState([
+    { name: "glmllm-core-v1", token: "sk-glm-98a4f2...c31e", created: "2026-12-23" },
+  ]);
+
+  const createKey = (e) => {
+    e.preventDefault();
+    if (!keyName.trim()) return;
+    const rand = Math.random().toString(36).slice(2, 10);
+    setKeys((prev) => [
+      { name: keyName.trim(), token: `sk-glm-${rand}...9f2a`, created: "刚刚" },
+      ...prev,
+    ]);
+    setKeyName("");
+  };
+
+  const steps = [
+    { n: 1, title: "请求密钥", sub: "创建 API 令牌" },
+    { n: 2, title: "终端配置", sub: "设置环境变量" },
+    { n: 3, title: "复制令牌", sub: "安全保存密钥" },
+    { n: 4, title: "接入代码", sub: "粘贴至服务端" },
+    { n: 5, title: "实时调用", sub: "低延迟推理" },
+  ];
+
+  return (
+    <div className="grid h-full grid-cols-1 gap-4 overflow-y-auto p-4 font-mono lg:grid-cols-12">
+      {/* Left: 5-step flow + API Key Creator */}
+      <div className="space-y-4 lg:col-span-7">
+        <div className="border border-[#3f3f46] bg-[#111213] p-4">
+          <div className="mb-4 bg-[#e5e5e5] px-2.5 py-1 text-xs font-bold text-[#111213]">
+            API 接入流程 · API INTEGRATION FLOW
+          </div>
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            {steps.map((st, idx) => (
+              <div key={st.n} className="flex items-center gap-2">
+                <div className="relative flex w-24 flex-col items-center border border-[#3f3f46] bg-[#0b0c0e] px-2 py-3 text-center">
+                  <span className="mb-2 flex h-6 w-6 items-center justify-center rounded-full bg-[#ef4444] text-xs font-bold text-white">
+                    {st.n}
+                  </span>
+                  <div className="text-xs font-bold text-white">{st.title}</div>
+                  <div className="mt-0.5 text-[10px] text-[#a1a1aa]">{st.sub}</div>
+                </div>
+                {idx < steps.length - 1 && (
+                  <span className="text-xs font-bold text-[#ef4444]">--&gt;</span>
+                )}
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div className="border border-[#3f3f46] bg-[#111213] p-4">
+          <div className="mb-3 bg-[#e5e5e5] px-2.5 py-1 text-xs font-bold text-[#111213]">
+            创建 API 密钥 · CREATE API KEY
+          </div>
+          <form onSubmit={createKey} className="flex gap-2">
+            <input
+              type="text"
+              value={keyName}
+              onChange={(e) => setKeyName(e.target.value)}
+              placeholder="输入密钥名称..."
+              className="flex-1 border border-[#52525b] bg-[#1c1d20] px-3 py-2 text-xs text-white outline-none focus:border-[#e5e5e5]"
+            />
+            <button
+              type="submit"
+              className="border border-[#52525b] bg-[#e5e5e5] px-4 py-2 text-xs font-bold text-[#111213] hover:bg-white"
+            >
+              生成密钥 ♠
+            </button>
+          </form>
+
+          <div className="mt-4 space-y-2">
+            {keys.map((k, i) => (
+              <div
+                key={i}
+                className="flex items-center justify-between border border-[#3f3f46] bg-[#141517] px-3 py-2 text-xs"
+              >
+                <div>
+                  <div className="font-bold text-white">{k.name}</div>
+                  <div className="text-[#22c55e]">{k.token}</div>
+                </div>
+                <span className="text-[11px] text-[#a1a1aa]">{k.created}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {/* Right: Transformer System Design Diagram */}
+      <div className="border border-[#3f3f46] bg-[#111213] p-4 lg:col-span-5">
+        <div className="mb-4 bg-[#e5e5e5] px-2.5 py-1 text-xs font-bold text-[#111213]">
+          API 系统架构 · SYSTEM DESIGN
+        </div>
+        <div className="flex flex-col items-center gap-2 text-[11px]">
+          <div className="border border-emerald-500/60 bg-emerald-950/50 px-4 py-1.5 text-emerald-300">
+            Output Probabilities
+          </div>
+          <span className="text-[#71717a]">↑</span>
+          <div className="border border-emerald-500/40 bg-emerald-900/30 px-6 py-1 text-emerald-200">
+            Softmax
+          </div>
+          <span className="text-[#71717a]">↑</span>
+          <div className="border border-indigo-400/40 bg-indigo-950/40 px-6 py-1 text-indigo-200">
+            Linear
+          </div>
+          <span className="text-[#71717a]">↑</span>
+
+          <div className="grid w-full grid-cols-2 gap-3 pt-1">
+            {/* Encoder */}
+            <div className="flex flex-col items-center gap-1.5 border border-[#52525b] bg-[#141517] p-2.5">
+              <div className="text-[10px] text-[#a1a1aa]">Encoder (N×)</div>
+              <div className="w-full border border-yellow-500/40 bg-yellow-950/30 py-1 text-center text-yellow-200">
+                Add &amp; Norm
+              </div>
+              <div className="w-full border border-sky-500/40 bg-sky-950/40 py-1.5 text-center text-sky-200">
+                Feed Forward
+              </div>
+              <div className="w-full border border-yellow-500/40 bg-yellow-950/30 py-1 text-center text-yellow-200">
+                Add &amp; Norm
+              </div>
+              <div className="w-full border border-orange-500/40 bg-orange-950/40 py-1.5 text-center text-orange-200">
+                Multi-Head Attention
+              </div>
+              <div className="mt-1 w-full border border-rose-400/40 bg-rose-950/40 py-1 text-center text-rose-200">
+                Input Embedding
+              </div>
+            </div>
+
+            {/* Decoder */}
+            <div className="flex flex-col items-center gap-1.5 border border-[#52525b] bg-[#141517] p-2.5">
+              <div className="text-[10px] text-[#a1a1aa]">Decoder (N×)</div>
+              <div className="w-full border border-yellow-500/40 bg-yellow-950/30 py-1 text-center text-yellow-200">
+                Add &amp; Norm
+              </div>
+              <div className="w-full border border-sky-500/40 bg-sky-950/40 py-1.5 text-center text-sky-200">
+                Feed Forward
+              </div>
+              <div className="w-full border border-orange-500/40 bg-orange-950/40 py-1.5 text-center text-orange-200">
+                Multi-Head Attention
+              </div>
+              <div className="w-full border border-orange-500/40 bg-orange-950/40 py-1.5 text-center text-orange-200">
+                Masked Attention
+              </div>
+              <div className="mt-1 w-full border border-rose-400/40 bg-rose-950/40 py-1 text-center text-rose-200">
+                Output Embedding
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export default function GlmLlmPage() {
   const initialSession = readSession();
-  const [step, setStep] = useState(initialSession ? "welcome" : "user"); // "user" | "password" | "welcome"
+  const [step, setStep] = useState(initialSession ? "welcome" : "user");
   const [selectedUser, setSelectedUser] = useState(initialSession?.user ?? "");
   const [userError, setUserError] = useState("");
   const [typed, setTyped] = useState("");
@@ -57,8 +288,7 @@ export default function GlmLlmPage() {
   const [pwError, setPwError] = useState("");
   const [loading, setLoading] = useState(false);
   const [sidebarOpen, setSidebarOpen] = useState(true);
-  const [cubePalette, setCubePalette] = useState("blue");
-  const [cubeGlow, setCubeGlow] = useState(1.9);
+  const [activeTab, setActiveTab] = useState("chat");
   const [chatInput, setChatInput] = useState("");
   const [micActive, setMicActive] = useState(false);
   const recognitionRef = useRef(null);
@@ -74,20 +304,16 @@ export default function GlmLlmPage() {
     setMessages((prev) => [...prev, { role: "user", text: trimmed }]);
     setChatInput("");
     setAiThinking(true);
-    setCubePalette("aurora");
-    setCubeGlow(2.8);
     setTimeout(() => {
       setMessages((prev) => [
         ...prev,
         {
           role: "assistant",
-          text: `已收到指令：「${trimmed}」。立方体已同步响应并完成分析。`,
+          text: `已收到指令：「${trimmed}」。系统已完成分析。`,
         },
       ]);
       setAiThinking(false);
-      setCubePalette("violet");
-      setCubeGlow(2.1);
-    }, 1100);
+    }, 800);
   };
 
   useEffect(() => {
@@ -221,21 +447,26 @@ export default function GlmLlmPage() {
     rec.onend = () => setMicActive(false);
     recognitionRef.current = rec;
     setMicActive(true);
-    setCubePalette("ocean");
     rec.start();
   };
 
   if (step === "welcome") {
-    const palettes = Object.keys(GLASS_CUBE_PALETTES);
+    const navItems = [
+      { id: "chat", icon: "✦", label: "新对话", suffix: "" },
+      { id: "api", icon: "⚡", label: "API 密钥", suffix: "♠" },
+      { id: "history", icon: "◷", label: "历史记录", suffix: "" },
+      { id: "settings", icon: "⚙", label: "系统设置", suffix: "" },
+    ];
+
     return (
-      <div className="flex h-screen w-screen overflow-hidden bg-[#0b0b0f] text-neutral-100">
+      <div className="flex h-screen w-screen overflow-hidden bg-[#090a0b] text-neutral-100">
         {/* Left Sidebar */}
         <aside
-          className={`flex flex-col border-r border-white/10 bg-[#111116] transition-all duration-300 ${
+          className={`flex flex-col border-r border-[#3f3f46] bg-[#111213] font-mono transition-all duration-300 ${
             sidebarOpen ? "w-60" : "w-16"
           }`}
         >
-          <div className="flex h-14 items-center justify-between border-b border-white/10 px-4">
+          <div className="flex h-14 items-center justify-between border-b border-[#3f3f46] px-4">
             {sidebarOpen && (
               <span className="text-sm font-bold tracking-wider text-white">
                 GLMLLM
@@ -245,7 +476,7 @@ export default function GlmLlmPage() {
               type="button"
               onClick={() => setSidebarOpen((v) => !v)}
               aria-label="Toggle sidebar"
-              className="flex h-8 w-8 flex-col items-center justify-center gap-1.5 rounded-md hover:bg-white/10"
+              className="flex h-8 w-8 flex-col items-center justify-center gap-1.5 hover:bg-white/10"
             >
               <span className="block h-0.5 w-4 bg-neutral-200" />
               <span className="block h-0.5 w-4 bg-neutral-200" />
@@ -254,88 +485,101 @@ export default function GlmLlmPage() {
           </div>
 
           <nav className="flex-1 space-y-1 p-2">
-            {[
-              { icon: "✦", label: "New Chat", action: () => setMessages([{ role: "assistant", text: "新对话已开始。请指示。" }]) },
-              { icon: "◈", label: "Cube Core", action: () => setCubePalette("blue") },
-              { icon: "◷", label: "History", action: () => {} },
-              { icon: "⚙", label: "Settings", action: () => {} },
-            ].map((item) => (
-              <button
-                key={item.label}
-                type="button"
-                onClick={item.action}
-                className="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm text-neutral-300 transition hover:bg-white/10 hover:text-white"
-              >
-                <span className="text-base">{item.icon}</span>
-                {sidebarOpen && <span className="truncate">{item.label}</span>}
-              </button>
-            ))}
+            {navItems.map((item) => {
+              const active = activeTab === item.id;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => setActiveTab(item.id)}
+                  className={`flex w-full items-center justify-between px-3 py-2.5 text-sm transition ${
+                    active
+                      ? "border border-[#a1a1aa] bg-[#1c1d20] text-white"
+                      : "text-neutral-300 hover:bg-white/10 hover:text-white"
+                  }`}
+                >
+                  <span className="flex items-center gap-3 truncate">
+                    <span className="text-base">{item.icon}</span>
+                    {sidebarOpen && <span className="truncate">{item.label}</span>}
+                  </span>
+                  {sidebarOpen && item.suffix ? (
+                    <span className="text-base text-white">{item.suffix}</span>
+                  ) : null}
+                </button>
+              );
+            })}
           </nav>
 
-          <div className="border-t border-white/10 p-2">
+          <div className="border-t border-[#3f3f46] p-2">
             <button
               type="button"
               onClick={handleExit}
-              className="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm text-neutral-400 transition hover:bg-white/10 hover:text-white"
+              className="flex w-full items-center gap-3 px-3 py-2.5 text-sm text-neutral-400 transition hover:bg-white/10 hover:text-white"
             >
               <span>⎋</span>
-              {sidebarOpen && <span>Lock / Exit</span>}
+              {sidebarOpen && <span>锁定退出</span>}
             </button>
           </div>
         </aside>
 
-        {/* Center: Reactive Glass Cube */}
-        <main className="relative flex-1 bg-[#14131a]">
-          <GlassCube
-            palette={cubePalette}
-            glow={cubeGlow}
-            autoplay={true}
-            theme="dark"
-            wheelZoom={false}
-          />
-          <div className="pointer-events-none absolute left-5 top-4 rounded-full border border-white/10 bg-black/40 px-3 py-1 text-xs text-neutral-300 backdrop-blur">
-            {aiThinking ? "● Thinking…" : "● Core Online · 贾什万特"}
-          </div>
-          <div className="absolute bottom-4 left-1/2 flex -translate-x-1/2 items-center gap-2 rounded-full border border-white/15 bg-black/60 px-3 py-1.5 backdrop-blur">
-            {palettes.map((p) => (
-              <button
-                key={p}
-                type="button"
-                title={p}
-                onClick={() => setCubePalette(p)}
-                className={`h-4 w-4 rounded-full transition-transform ${
-                  cubePalette === p ? "scale-125 ring-2 ring-white" : "opacity-75 hover:opacity-100"
-                }`}
-                style={{
-                  background: `linear-gradient(0deg, ${GLASS_CUBE_PALETTES[p].light.join(", ")})`,
-                }}
-              />
-            ))}
-          </div>
+        {/* Center Main Content */}
+        <main className="flex-1 overflow-y-auto bg-[#0b0c0e] p-4">
+          {activeTab === "chat" && (
+            <div className="space-y-4">
+              <LiveTelemetryGraph />
+            </div>
+          )}
+          {activeTab === "api" && <ApiWorkspace />}
+          {activeTab === "history" && (
+            <div className="border border-[#3f3f46] bg-[#111213] p-4 font-mono">
+              <div className="mb-3 bg-[#e5e5e5] px-2.5 py-1 text-xs font-bold text-[#111213]">
+                历史记录 · SESSION HISTORY
+              </div>
+              <div className="space-y-2 text-xs text-[#a1a1aa]">
+                {messages.map((m, i) => (
+                  <div key={i} className="border border-[#3f3f46] bg-[#141517] p-2.5">
+                    <span className="font-bold text-white">[{m.role}]</span> {m.text}
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+          {activeTab === "settings" && (
+            <div className="border border-[#3f3f46] bg-[#111213] p-4 font-mono">
+              <div className="mb-3 bg-[#e5e5e5] px-2.5 py-1 text-xs font-bold text-[#111213]">
+                系统设置 · SYSTEM SETTINGS
+              </div>
+              <div className="space-y-2 text-xs text-[#d4d4d4]">
+                <div>&gt; 当前用户：贾什万特 (Jashwanth)</div>
+                <div>&gt; 会话有效期：30 分钟</div>
+                <div>&gt; 后端节点：已连接</div>
+              </div>
+            </div>
+          )}
         </main>
 
         {/* Right: Chat Interface */}
-        <section className="flex w-96 flex-col border-l border-white/10 bg-[#0d0d11]">
-          <div className="flex h-14 items-center justify-between border-b border-white/10 px-4">
-            <span className="text-sm font-semibold text-white">AI Assistant</span>
-            <span className="text-xs text-emerald-400">Live</span>
+        <section className="flex w-96 flex-col border-l border-[#3f3f46] bg-[#0d0d11]">
+          <div className="flex h-14 items-center justify-between border-b border-[#3f3f46] px-4 font-mono">
+            <span className="text-sm font-semibold text-white">AI 终端助手</span>
+            <span className="text-xs text-emerald-400">● 在线</span>
           </div>
 
-          <div className="flex-1 space-y-3 overflow-y-auto p-4">
+          <div className="flex-1 space-y-3 overflow-y-auto p-4 font-mono">
             {messages.map((m, idx) => (
               <div
                 key={idx}
-                className={`max-w-[85%] rounded-2xl px-3.5 py-2.5 text-sm leading-relaxed ${
+                className={`max-w-[85%] border px-3.5 py-2.5 text-xs leading-relaxed ${
                   m.role === "user"
-                    ? "ml-auto bg-blue-600 text-white"
-                    : "mr-auto bg-white/10 text-neutral-200"
+                    ? "ml-auto border-[#a1a1aa] bg-[#1c1d20] text-white"
+                    : "mr-auto border-[#3f3f46] bg-[#141517] text-neutral-200"
                 }`}
               >
                 {m.text}
               </div>
             ))}
             {aiThinking && (
-              <div className="mr-auto rounded-2xl bg-white/10 px-3.5 py-2 text-xs text-neutral-400">
+              <div className="mr-auto border border-[#3f3f46] bg-[#141517] px-3.5 py-2 text-xs text-neutral-400">
                 正在思考…
               </div>
             )}
@@ -392,7 +636,6 @@ export default function GlmLlmPage() {
     <div style={s.backdrop}>
       <div style={s.scanlines} />
       <div style={s.window}>
-        {/* Title Bar */}
         <div style={s.titleBar}>
           <div style={s.titleBarText}>密码匹配 · Password matching</div>
           <button type="button" onClick={handleExit} style={s.exitBtn}>
@@ -400,7 +643,6 @@ export default function GlmLlmPage() {
           </button>
         </div>
 
-        {/* Body */}
         <div style={s.body}>
           {step === "user" && (
             <>
@@ -488,8 +730,6 @@ export default function GlmLlmPage() {
               </p>
             </form>
           )}
-
-          {step === "welcome" && null}
         </div>
       </div>
     </div>
@@ -653,24 +893,5 @@ const s = {
     fontSize: 13,
     color: "#a1a1aa",
     marginTop: 8,
-  },
-  welcomeTitle: {
-    fontSize: 20,
-    fontWeight: 700,
-    color: "#22c55e",
-    marginBottom: 8,
-  },
-  welcomeSub: {
-    fontSize: 14,
-    color: "#d4d4d4",
-  },
-  homeBtn: {
-    backgroundColor: "#27272a",
-    color: "#e5e5e5",
-    border: "1px solid #52525b",
-    padding: "8px 16px",
-    fontSize: 13,
-    fontFamily: "inherit",
-    cursor: "pointer",
   },
 };
