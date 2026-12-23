@@ -1,4 +1,7 @@
 import { useEffect, useRef, useState } from "react";
+import { GLASS_CUBE_PALETTES, GlassCube } from "@/components/ui/glass-cube";
+import GlyphMoundVoiceInput from "@/components/ui/glyph-mound-voice-input";
+import MorphOrb from "@/components/ui/ai-thiking-orb-and-input";
 
 const USERS = [
   { id: "rohan", label: "罗汉", en: "Rohan" },
@@ -38,7 +41,37 @@ export default function GlmLlmPage() {
   const [matches, setMatches] = useState({});
   const [pwError, setPwError] = useState("");
   const [loading, setLoading] = useState(false);
+  const [sidebarOpen, setSidebarOpen] = useState(true);
+  const [cubePalette, setCubePalette] = useState("blue");
+  const [cubeGlow, setCubeGlow] = useState(1.9);
+  const [chatInput, setChatInput] = useState("");
+  const [messages, setMessages] = useState([
+    { role: "assistant", text: "欢迎回来，贾什万特。GLMLLM 核心已就绪，请随时提问。" },
+  ]);
+  const [aiThinking, setAiThinking] = useState(false);
   const inputRef = useRef(null);
+
+  const sendChatMessage = (text) => {
+    const trimmed = text.trim();
+    if (!trimmed) return;
+    setMessages((prev) => [...prev, { role: "user", text: trimmed }]);
+    setChatInput("");
+    setAiThinking(true);
+    setCubePalette("aurora");
+    setCubeGlow(2.8);
+    setTimeout(() => {
+      setMessages((prev) => [
+        ...prev,
+        {
+          role: "assistant",
+          text: `已收到指令：「${trimmed}」。立方体已同步响应并完成分析。`,
+        },
+      ]);
+      setAiThinking(false);
+      setCubePalette("violet");
+      setCubeGlow(2.1);
+    }, 1100);
+  };
 
   useEffect(() => {
     if (step === "password") {
@@ -122,6 +155,145 @@ export default function GlmLlmPage() {
       window.location.href = "/";
     }
   };
+
+  if (step === "welcome") {
+    const palettes = Object.keys(GLASS_CUBE_PALETTES);
+    return (
+      <div className="flex h-screen w-screen overflow-hidden bg-[#0b0b0f] text-neutral-100">
+        {/* Left Sidebar */}
+        <aside
+          className={`flex flex-col border-r border-white/10 bg-[#111116] transition-all duration-300 ${
+            sidebarOpen ? "w-60" : "w-16"
+          }`}
+        >
+          <div className="flex h-14 items-center justify-between border-b border-white/10 px-4">
+            {sidebarOpen && (
+              <span className="text-sm font-bold tracking-wider text-white">
+                GLMLLM
+              </span>
+            )}
+            <button
+              type="button"
+              onClick={() => setSidebarOpen((v) => !v)}
+              aria-label="Toggle sidebar"
+              className="flex h-8 w-8 flex-col items-center justify-center gap-1.5 rounded-md hover:bg-white/10"
+            >
+              <span className="block h-0.5 w-4 bg-neutral-200" />
+              <span className="block h-0.5 w-4 bg-neutral-200" />
+              <span className="block h-0.5 w-4 bg-neutral-200" />
+            </button>
+          </div>
+
+          <nav className="flex-1 space-y-1 p-2">
+            {[
+              { icon: "✦", label: "New Chat", action: () => setMessages([{ role: "assistant", text: "新对话已开始。请指示。" }]) },
+              { icon: "◈", label: "Cube Core", action: () => setCubePalette("blue") },
+              { icon: "◷", label: "History", action: () => {} },
+              { icon: "⚙", label: "Settings", action: () => {} },
+            ].map((item) => (
+              <button
+                key={item.label}
+                type="button"
+                onClick={item.action}
+                className="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm text-neutral-300 transition hover:bg-white/10 hover:text-white"
+              >
+                <span className="text-base">{item.icon}</span>
+                {sidebarOpen && <span className="truncate">{item.label}</span>}
+              </button>
+            ))}
+          </nav>
+
+          <div className="border-t border-white/10 p-2">
+            <button
+              type="button"
+              onClick={handleExit}
+              className="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm text-neutral-400 transition hover:bg-white/10 hover:text-white"
+            >
+              <span>⎋</span>
+              {sidebarOpen && <span>Lock / Exit</span>}
+            </button>
+          </div>
+        </aside>
+
+        {/* Center: Reactive Glass Cube */}
+        <main className="relative flex-1 bg-[#14131a]">
+          <GlassCube
+            palette={cubePalette}
+            glow={cubeGlow}
+            autoplay={true}
+            theme="dark"
+            wheelZoom={false}
+          />
+          <div className="pointer-events-none absolute left-5 top-4 rounded-full border border-white/10 bg-black/40 px-3 py-1 text-xs text-neutral-300 backdrop-blur">
+            {aiThinking ? "● Thinking…" : "● Core Online · 贾什万特"}
+          </div>
+          <div className="absolute bottom-4 left-1/2 flex -translate-x-1/2 items-center gap-2 rounded-full border border-white/15 bg-black/60 px-3 py-1.5 backdrop-blur">
+            {palettes.map((p) => (
+              <button
+                key={p}
+                type="button"
+                title={p}
+                onClick={() => setCubePalette(p)}
+                className={`h-4 w-4 rounded-full transition-transform ${
+                  cubePalette === p ? "scale-125 ring-2 ring-white" : "opacity-75 hover:opacity-100"
+                }`}
+                style={{
+                  background: `linear-gradient(0deg, ${GLASS_CUBE_PALETTES[p].light.join(", ")})`,
+                }}
+              />
+            ))}
+          </div>
+        </main>
+
+        {/* Right: Chat Interface */}
+        <section className="flex w-96 flex-col border-l border-white/10 bg-[#0d0d11]">
+          <div className="flex h-14 items-center justify-between border-b border-white/10 px-4">
+            <span className="text-sm font-semibold text-white">AI Assistant</span>
+            <span className="text-xs text-emerald-400">Live</span>
+          </div>
+
+          <div className="flex-1 space-y-3 overflow-y-auto p-4">
+            {messages.map((m, idx) => (
+              <div
+                key={idx}
+                className={`max-w-[85%] rounded-2xl px-3.5 py-2.5 text-sm leading-relaxed ${
+                  m.role === "user"
+                    ? "ml-auto bg-blue-600 text-white"
+                    : "mr-auto bg-white/10 text-neutral-200"
+                }`}
+              >
+                {m.text}
+              </div>
+            ))}
+            {aiThinking && (
+              <div className="mr-auto rounded-2xl bg-white/10 px-3.5 py-2 text-xs text-neutral-400">
+                正在思考…
+              </div>
+            )}
+          </div>
+
+          <div className="border-t border-white/10 p-3">
+            <MorphOrb
+              minThinkMs={1200}
+              onSubmit={(text) => {
+                sendChatMessage(text);
+                return `已收到指令：「${text}」`;
+              }}
+            />
+          </div>
+
+          <div className="border-t border-white/10 p-2">
+            <GlyphMoundVoiceInput
+              variant="glyph"
+              height="150px"
+              autoPlay={false}
+              onTranscript={(text) => sendChatMessage(text)}
+            />
+          </div>
+        </section>
+      </div>
+    );
+  }
 
   return (
     <div style={s.backdrop}>
@@ -224,31 +396,7 @@ export default function GlmLlmPage() {
             </form>
           )}
 
-          {step === "welcome" && (
-            <>
-              <p style={s.lead}>欢迎回来，贾什万特！</p>
-              <p style={s.termLine}>&gt; 身份验证已通过 (Authentication successful)</p>
-              <p style={s.termLine}>&gt; 欢迎来到 GLMLLM 终端控制面板。</p>
-
-              <div style={s.innerBox}>
-                <div style={s.innerHeader}>欢迎 · Welcome</div>
-                <div style={{ ...s.innerContent, padding: "28px 20px" }}>
-                  <div style={s.welcomeTitle}>欢迎进入系统 · WELCOME</div>
-                  <div style={s.welcomeSub}>用户：贾什万特 (Jashwanth)</div>
-                </div>
-              </div>
-
-              <p style={s.hint}>
-                <button
-                  type="button"
-                  onClick={() => (window.location.href = "/")}
-                  style={s.homeBtn}
-                >
-                  返回首页 · Return Home
-                </button>
-              </p>
-            </>
-          )}
+          {step === "welcome" && null}
         </div>
       </div>
     </div>
