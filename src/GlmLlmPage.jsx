@@ -45,6 +45,8 @@ export default function GlmLlmPage() {
   const [cubePalette, setCubePalette] = useState("blue");
   const [cubeGlow, setCubeGlow] = useState(1.9);
   const [chatInput, setChatInput] = useState("");
+  const [micActive, setMicActive] = useState(false);
+  const recognitionRef = useRef(null);
   const [messages, setMessages] = useState([
     { role: "assistant", text: "欢迎回来，贾什万特。GLMLLM 核心已就绪，请随时提问。" },
   ]);
@@ -154,6 +156,43 @@ export default function GlmLlmPage() {
     } else {
       window.location.href = "/";
     }
+  };
+
+  const toggleMic = () => {
+    const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SpeechRec) {
+      setMessages((prev) => [
+        ...prev,
+        { role: "assistant", text: "当前浏览器不支持语音识别，请使用 Chrome / Edge 或直接键盘输入。" },
+      ]);
+      return;
+    }
+    if (micActive && recognitionRef.current) {
+      recognitionRef.current.stop();
+      setMicActive(false);
+      return;
+    }
+    const rec = new SpeechRec();
+    rec.lang = "en-US";
+    rec.interimResults = true;
+    rec.continuous = false;
+    rec.onresult = (event) => {
+      let transcript = "";
+      for (let i = 0; i < event.results.length; i++) {
+        transcript += event.results[i][0].transcript;
+      }
+      setChatInput(transcript);
+      if (event.results[event.results.length - 1]?.isFinal) {
+        setMicActive(false);
+        sendChatMessage(transcript);
+      }
+    };
+    rec.onerror = () => setMicActive(false);
+    rec.onend = () => setMicActive(false);
+    recognitionRef.current = rec;
+    setMicActive(true);
+    setCubePalette("ocean");
+    rec.start();
   };
 
   if (step === "welcome") {
@@ -272,14 +311,44 @@ export default function GlmLlmPage() {
             )}
           </div>
 
-          <div className="border-t border-white/10 p-2">
-            <GlyphMoundVoiceInput
-              variant="glyph"
-              height="150px"
-              autoPlay={false}
-              onTranscript={(text) => sendChatMessage(text)}
+          <form
+            onSubmit={(e) => {
+              e.preventDefault();
+              sendChatMessage(chatInput);
+            }}
+            className="flex items-center gap-2 border-t border-white/10 p-3"
+          >
+            <button
+              type="button"
+              onClick={toggleMic}
+              aria-label={micActive ? "Stop microphone" : "Start microphone"}
+              className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border transition ${
+                micActive
+                  ? "border-red-500 bg-red-500/20 text-red-400 animate-pulse"
+                  : "border-white/15 bg-white/5 text-neutral-300 hover:bg-white/10 hover:text-white"
+              }`}
+            >
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <rect x="9" y="2.5" width="6" height="12" rx="3" />
+                <path d="M5 11a7 7 0 0 0 14 0" />
+                <path d="M12 18v3.5" />
+              </svg>
+            </button>
+            <input
+              type="text"
+              value={chatInput}
+              onChange={(e) => setChatInput(e.target.value)}
+              placeholder={micActive ? "Listening from mic…" : "Type a message or tap mic…"}
+              className="flex-1 rounded-xl border border-white/15 bg-white/5 px-3 py-2.5 text-sm text-white placeholder-neutral-500 outline-none focus:border-blue-500"
             />
-          </div>
+            <button
+              type="submit"
+              disabled={!chatInput.trim()}
+              className="rounded-xl bg-blue-600 px-3.5 py-2.5 text-sm font-medium text-white transition hover:bg-blue-500 disabled:opacity-40"
+            >
+              Send
+            </button>
+          </form>
         </section>
       </div>
     );
