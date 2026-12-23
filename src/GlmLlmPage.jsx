@@ -316,38 +316,42 @@ export default function GlmLlmPage() {
               e.preventDefault();
               sendChatMessage(chatInput);
             }}
-            className="flex items-center gap-2 border-t border-white/10 p-3"
+            className="border-t border-[#3f3f46] bg-[#111213] p-3 font-mono"
           >
-            <button
-              type="button"
-              onClick={toggleMic}
-              aria-label={micActive ? "Stop microphone" : "Start microphone"}
-              className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border transition ${
-                micActive
-                  ? "border-red-500 bg-red-500/20 text-red-400 animate-pulse"
-                  : "border-white/15 bg-white/5 text-neutral-300 hover:bg-white/10 hover:text-white"
-              }`}
-            >
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <rect x="9" y="2.5" width="6" height="12" rx="3" />
-                <path d="M5 11a7 7 0 0 0 14 0" />
-                <path d="M12 18v3.5" />
-              </svg>
-            </button>
-            <input
-              type="text"
-              value={chatInput}
-              onChange={(e) => setChatInput(e.target.value)}
-              placeholder={micActive ? "Listening from mic…" : "Type a message or tap mic…"}
-              className="flex-1 rounded-xl border border-white/15 bg-white/5 px-3 py-2.5 text-sm text-white placeholder-neutral-500 outline-none focus:border-blue-500"
-            />
-            <button
-              type="submit"
-              disabled={!chatInput.trim()}
-              className="rounded-xl bg-blue-600 px-3.5 py-2.5 text-sm font-medium text-white transition hover:bg-blue-500 disabled:opacity-40"
-            >
-              Send
-            </button>
+            <div className="border border-[#a1a1aa] bg-[#141517] p-1.5">
+              <div className="mb-2 bg-[#e5e5e5] px-2 py-0.5 text-[11px] font-bold tracking-wider text-[#111213]">
+                指令输入 · COMMAND INPUT
+              </div>
+              <div className="flex items-center gap-2 px-1 py-1">
+                <span className="text-sm font-bold text-[#22c55e]">&gt;</span>
+                <input
+                  type="text"
+                  value={chatInput}
+                  onChange={(e) => setChatInput(e.target.value)}
+                  placeholder={micActive ? "正在语音输入 (Listening)…" : "输入指令或启用麦克风…"}
+                  className="flex-1 bg-transparent text-xs text-[#f4f4f5] placeholder-[#71717a] outline-none"
+                />
+                <button
+                  type="button"
+                  onClick={toggleMic}
+                  aria-label={micActive ? "Stop microphone" : "Start microphone"}
+                  className={`border px-2 py-1 text-[11px] font-bold transition ${
+                    micActive
+                      ? "border-[#22c55e] bg-[#22c55e]/20 text-[#22c55e]"
+                      : "border-[#52525b] bg-[#27272a] text-[#e5e5e5] hover:border-[#a1a1aa]"
+                  }`}
+                >
+                  {micActive ? "MIC:ON" : "MIC"}
+                </button>
+                <button
+                  type="submit"
+                  disabled={!chatInput.trim()}
+                  className="border border-[#52525b] bg-[#e5e5e5] px-2.5 py-1 text-[11px] font-bold text-[#111213] transition hover:bg-white disabled:opacity-40"
+                >
+                  ENTER ↵
+                </button>
+              </div>
+            </div>
           </form>
         </section>
       </div>
