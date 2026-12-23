@@ -272,16 +272,6 @@ export default function GlmLlmPage() {
             )}
           </div>
 
-          <div className="border-t border-white/10 p-3">
-            <MorphOrb
-              minThinkMs={1200}
-              onSubmit={(text) => {
-                sendChatMessage(text);
-                return `已收到指令：「${text}」`;
-              }}
-            />
-          </div>
-
           <div className="border-t border-white/10 p-2">
             <GlyphMoundVoiceInput
               variant="glyph"
